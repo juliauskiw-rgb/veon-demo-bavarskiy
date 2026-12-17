@@ -1,0 +1,10 @@
+---
+import { Image } from "astro:assets";
+import { photo } from "../assets/photos";
+interface Props { name: string; alt: string; sizes: string; widths?: number[]; eager?: boolean; high?: boolean; class?: string; pos?: string; }
+const { name, alt, sizes, widths = [480, 800, 1200, 1600], eager = false, high = false, class: cls, pos } = Astro.props;
+const src = photo(name);
+---
+<Image src={src} alt={alt} widths={widths} sizes={sizes} format="webp" quality={68} class={cls}
+  loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} fetchpriority={high ? "high" : undefined}
+  style={pos ? `object-position:${pos}` : undefined} />

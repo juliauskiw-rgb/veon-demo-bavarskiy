@@ -1,0 +1,31 @@
+---
+import Icons from "./Icons.astro";
+import FutureLink from "./FutureLink.astro";
+const note = "Розділ у розробці";
+const nav = [["#houses","Будинки"],["#kvartal","Квартал"],["#build","Будівництво"],["#builder","Забудовник"],["#contacts","Контакти"]];
+---
+<header class="site-header" id="header">
+  <div class="site-header__in">
+    <a class="logo" href="#top" aria-label="Баварський квартал — на початок сторінки"><Icons n="logo" /><span>Баварський<br/>квартал</span></a>
+    <nav class="nav" aria-label="Основна навігація">
+      {nav.map(([h,t]) => <a class="link-beam" href={h}>{t}</a>)}
+    </nav>
+    <div class="site-header__side">
+      <FutureLink note={note} class="lang"><span>RU</span></FutureLink>
+      <a class="phone-link" href="tel:+380985270707" data-rec="R-002"><Icons n="phone" /><span>(098) 527-07-07</span></a>
+      <details class="menu">
+        <summary aria-label="Меню"><span class="menu__bars" aria-hidden="true"></span><span class="menu__txt">Меню</span></summary>
+        <div class="menu__panel">
+          <a class="menu__phone" href="tel:+380985270707"><Icons n="phone" /> (098) 527-07-07</a>
+          {nav.map(([h,t]) => <a href={h} class="menu__a">{t}</a>)}
+          <div class="menu__future">
+            <FutureLink note={note}>Хід будівництва</FutureLink>
+            <FutureLink note={note}>Документи</FutureLink>
+            <FutureLink note={note}>Галерея</FutureLink>
+            <FutureLink note={note}>Версія RU</FutureLink>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,137 @@
+---
+import "@fontsource-variable/geologica/wght.css";
+import "@fontsource-variable/onest/wght.css";
+import "../styles/home.css";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Houses from "../components/Houses.astro";
+import Pic from "../components/Pic.astro";
+import Icons from "../components/Icons.astro";
+import FutureLink from "../components/FutureLink.astro";
+
+const title = "Баварський квартал — будинки з фахверком за 15 км від Києва";
+const description = "Котеджний квартал у КМ «Межиріччя» біля Десни: три проекти будинків від 131 000 $, будує БК «НБТ» з 2000 року. Запис на перегляд: (098) 527-07-07.";
+const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Межиріччя, Вишгородський район");
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: "Баварський квартал", telephone: ["+380985270707", "+380507776997"], email: "info@bavarskiy.com",
+      address: { "@type": "PostalAddress", addressRegion: "Київська область", addressLocality: "КМ «Межиріччя», Вишгородський район", addressCountry: "UA" } },
+    { "@type": "Place", name: "КМ «Межиріччя»", description: "Котеджний квартал за 15 км від Києва біля Десни, Вишгородський район", address: { "@type": "PostalAddress", addressRegion: "Київська область", addressCountry: "UA" } },
+  ],
+};
+const layers = [
+  ["Черепиця", "Покрівля, що тримає форму і колір роками"],
+  ["Штукатурка", "Світлий фасад між темними балками"],
+  ["Базальтова вата", "Утеплення стін без «містків» холоду"],
+  ["Газоблок", "Несуча стіна: тепла й міцна"],
+  ["Вікна GLASSO", "Броньоване скло у вікнах і дверях"],
+];
+const w = [100, 78, 92, 62, 84];
+---
+<Base lang="uk" title={title} description={description}>
+  <meta slot="head" property="og:locale" content="uk_UA" />
+  <meta slot="head" property="og:type" content="website" />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} data-rec="R-SEO-005,R-008" />
+  <Header slot="header" />
+
+  <Section id="hero" rec="R-003" class="hero">
+    <div class="container hero__wrap">
+      <div class="frame hero__frame">
+        <div class="panel hero__copy">
+          <h1 data-rec="R-001,R-SEO-002">Баварський квартал — будинки з фахверком за 15 км від Києва</h1>
+          <p class="hero__lead">Котеджний квартал у КМ «Межиріччя» біля Десни. Три проекти від <strong>131 000 $</strong>, будує БК «НБТ» з 2000 року.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="tel:+380985270707" data-rec="R-002"><span>Записатися на перегляд</span><Icons n="phone" /></a>
+            <a class="btn btn--ghost" href="#houses"><span>Обрати будинок</span><Icons n="arrow" /></a>
+          </div>
+          <p class="hero__tel">Дзвінок: <a href="tel:+380985270707">(098) 527-07-07</a></p>
+        </div>
+        <div class="panel hero__brace" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="-4" y1="104" x2="104" y2="-4" vector-effect="non-scaling-stroke" /></svg>
+        </div>
+        <div class="panel hero__aerial"><Pic name="gen1" alt="Аерівізуалізація котеджного кварталу «Баварський квартал»: будинки з червоною черепицею серед лісу" sizes="(min-width:1280px) 640px, 50vw" widths={[640, 960, 1280]} eager /></div>
+        <div class="panel hero__facade"><Pic name="nurnberg_1_d3" alt="Будинок проекту «Нюрнберг»: фахверк, червона черепиця, світла штукатурка" sizes="(min-width:1024px) 640px, 100vw" widths={[480, 800, 1200]} eager high pos="50% 60%" /></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="houses" rec="R-004,R-007,R-SEO-003" class="sec" >
+    <div class="container">
+      <div class="sec__head">
+        <h2>Три проекти будинків</h2>
+        <p>Фахверк, черепиця, світла штукатурка. Оберіть проект і зателефонуйте — покажемо на місці.</p>
+      </div>
+      <Houses />
+    </div>
+  </Section>
+
+  <Section id="kvartal" rec="R-006,R-SEO-003" class="sec">
+    <div class="container">
+      <div class="sec__head"><h2>Квартал біля Десни</h2></div>
+      <div class="frame kv">
+        <figure class="panel kv__main"><Pic name="gen2" alt="Візуалізація генплану кварталу: будинки уздовж вулиць серед зелені" sizes="(min-width:1024px) 800px, 100vw" widths={[640, 960, 1400]} /><figcaption>Візуалізація кварталу</figcaption></figure>
+        <div class="panel kv__facts">
+          <p class="kv__big"><strong>15 км</strong><span>від Києва</span></p>
+          <p class="kv__big"><strong>Десна</strong><span>поруч, біля Київського моря</span></p>
+          <p class="kv__big kv__big--s"><strong>КМ «Межиріччя»</strong><span>Вишгородський район</span></p>
+          <a class="btn btn--ghost" href={map} target="_blank" rel="noopener" data-rec="R-006"><span>Прокласти маршрут</span><Icons n="route" /></a>
+        </div>
+        <figure class="panel kv__second"><Pic name="gen3" alt="Візуалізація кварталу: вид на вулицю й ділянки" sizes="(min-width:1024px) 600px, 100vw" widths={[640, 960]} /></figure>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="build" rec="R-007" class="sec">
+    <div class="container">
+      <div class="sec__head"><h2>Що в стінах</h2><p>Розріз стіни зверху вниз: з чого збудований будинок.</p></div>
+      <div class="frame bd">
+        <div class="panel bd__layers" data-layers>
+          {layers.map(([t, d], i) => (
+            <div class="layer" data-reveal style={`--reveal-delay:${i * 80}ms;--w:${w[i]}%`}>
+              <span class="layer__bar" aria-hidden="true"></span>
+              <div><h3>{t}</h3><p>{d}</p></div>
+            </div>
+          ))}
+        </div>
+        <figure class="panel bd__photo"><Pic name="rosenheim_5_d4" alt="Терраса будинку «Розенхайм»: темні балки, цегляна колона, світла штукатурка" sizes="(min-width:1024px) 600px, 100vw" widths={[640, 960, 1280]} /></figure>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="builder" class="builder">
+    <div class="container builder__in">
+      <h2>БК «НБТ» будує в Києві та області з 2000 року</h2>
+      <div>
+        <p>Будівельна компанія «НБТ» працює на ринку будівельних послуг у Києві та Київській області з 2000 року. Баварський квартал — її проект.</p>
+        <p class="builder__doc"><FutureLink note="Розділ у розробці">Документи на землю та дозволи</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="sec contacts">
+    <div class="container">
+      <div class="sec__head"><h2>Запишіться на перегляд</h2><p>Зателефонуйте — домовимося про зручний час і покажемо квартал.</p></div>
+      <div class="frame ct">
+        <div class="panel ct__main">
+          <a class="ct__phone" href="tel:+380985270707" data-rec="R-002">(098) 527-07-07</a>
+          <a class="ct__phone ct__phone--2" href="tel:+380507776997">+380 50 777 69 97</a>
+        </div>
+        <div class="panel ct__side">
+          <a class="ct__row" href="mailto:info@bavarskiy.com"><Icons n="mail" /><span>info@bavarskiy.com</span></a>
+          <p class="ct__row"><Icons n="route" /><span>КМ «Межиріччя», Вишгородський район</span></p>
+          <a class="btn btn--ghost" href={map} target="_blank" rel="noopener" data-rec="R-006"><span>Прокласти маршрут</span><Icons n="route" /></a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <div class="callbar" id="callbar" data-rec="R-005">
+    <a class="btn btn--primary" href="tel:+380985270707"><Icons n="phone" /><span>Зателефонувати</span></a>
+    <a class="btn btn--dark" href="#houses"><span>Обрати будинок</span></a>
+  </div>
+  <script>import "../scripts/home";</script>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Icons from "./Icons.astro";
+import FutureLink from "./FutureLink.astro";
+const note = "Розділ у розробці";
+const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Межиріччя, Вишгородський район");
+---
+<footer class="footer">
+  <div class="container footer__in">
+    <div class="footer__brand">
+      <p class="footer__mark">Баварський квартал</p>
+      <p class="footer__addr">КМ «Межиріччя», Вишгородський район, ~15 км від Києва</p>
+    </div>
+    <ul class="footer__list">
+      <li><a href="tel:+380985270707">(098) 527-07-07</a></li>
+      <li><a href="tel:+380507776997">+380 50 777 69 97</a></li>
+      <li><a href="mailto:info@bavarskiy.com">info@bavarskiy.com</a></li>
+      <li><a href={map} target="_blank" rel="noopener">Прокласти маршрут</a></li>
+    </ul>
+    <ul class="footer__list footer__future">
+      <li><FutureLink note={note}>Хід будівництва</FutureLink></li>
+      <li><FutureLink note={note}>Документи</FutureLink></li>
+      <li><FutureLink note={note}>Галерея</FutureLink></li>
+      <li><FutureLink note={note}>Ціни й розстрочка</FutureLink></li>
+    </ul>
+  </div>
+</footer>

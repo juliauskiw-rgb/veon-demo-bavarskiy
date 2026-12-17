@@ -1,0 +1,28 @@
+/* Hallmark · shape: framed panels (timber-frame grid) · genre: modern-minimal · theme: custom · job: visit · idea: "Фахверк як каркас сторінки: балки тримають сайт, як будинок" · vibe: "строгий, матеріальний, спокійно-надійний"
+ * paper: #F4F4F0 · accent: #B4431C · display: Geologica · body: Onest · hero: каркас із трьох панелей — H1, аерорендер, фасад, одна укосина · nav: верхня балка з якорями й телефоном · footer: темна панель-балка з контактами · imagery: client photos · signature: видимі антрацитові балки й розріз стіни
+ * axes: paper/grotesque/terracotta · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, ефекти обмежені 5 CSS-переходами за концепцією */
+/* Client design tokens from design/concept.md */
+:root {
+  --color-bg: #F4F4F0;
+  --color-beam: #22272A;
+  --color-text: #1F2326;
+  --color-muted: #5A6064;
+  --color-primary: #B4431C;
+  --color-on-primary: #FFFFFF;
+  --color-primary-on-dark: #E2774C;
+  --color-accent: #22272A; /* focus ring on light */
+  --font-display: "Geologica Variable", system-ui, sans-serif;
+  --font-body: "Onest Variable", system-ui, sans-serif;
+  --radius: 0px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: 20px;
+  --container: 1280px;
+  --beam: 6px;
+  --header-h: 56px;
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 40px; --s-5: 64px; --s-6: 104px;
+  --fs-sm: .875rem; --fs-base: 1rem; --fs-md: 1.25rem; --fs-lg: 1.5625rem; --fs-xl: 2.4375rem;
+  --fs-h1: clamp(2.05rem, 1.2rem + 3.6vw, 3.8rem);
+}
+@media (min-width: 768px) { :root { --space: 40px; --beam: 8px; --header-h: 64px; } }

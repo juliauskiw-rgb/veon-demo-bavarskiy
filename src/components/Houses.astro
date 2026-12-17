@@ -1,0 +1,62 @@
+---
+import Pic from "./Pic.astro";
+import Icons from "./Icons.astro";
+const houses = [
+  { id: "nurnberg", name: "Нюрнберг", area: "163", price: "148 200", rooms: null, baths: null,
+    extra: ["Зона барбекю", "Можлива розстрочка"],
+    slides: [["nurnberg_1_d3","Фасад проекту «Нюрнберг»: фахверк, черепиця, світла штукатурка"],["nurnberg_2_d3","Проект «Нюрнберг», другий ракурс"],["nurnberg_3_d3","Проект «Нюрнберг», третій ракурс"],["nurnberg_v1_d3","Проект «Нюрнберг», візуалізація інтер'єру"]] },
+  { id: "rosenheim", name: "Розенхайм", area: "150", price: "138 700", rooms: "3", baths: "2", extra: [],
+    slides: [["rosenheim_d4","Фасад проекту «Розенхайм»"],["rosenheim_1_d4","Проект «Розенхайм», візуалізація"],["rosenheim_2_d4","Проект «Розенхайм», другий кадр"],["rosenheim_3_d4","Проект «Розенхайм», третій кадр"]] },
+  { id: "kempten", name: "Кемптен", area: "134", price: "131 000", rooms: "4", baths: "2", extra: [], slides: [] },
+];
+---
+<div class="houses" data-houses>
+  <div class="houses__tabs" role="tablist" aria-label="Проекти будинків">
+    {houses.map((h, i) => (
+      <button class="tab" role="tab" id={`tab-${h.id}`} aria-controls={`panel-${h.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} type="button">
+        <span class="tab__n">0{i + 1}</span><span>{h.name}</span><span class="tab__a">{h.area} м²</span>
+      </button>
+    ))}
+  </div>
+  {houses.map((h, i) => (
+    <div class="house frame" role="tabpanel" id={`panel-${h.id}`} aria-labelledby={`tab-${h.id}`} hidden={false} data-active={i === 0 ? "true" : "false"}>
+      <div class="panel house__media">
+        {h.slides.length > 0 ? (
+          <>
+            <div class="gal" data-gal>
+              {h.slides.map(([n, alt], k) => (
+                <figure class="gal__slide" data-slide data-on={k === 0 ? "true" : "false"}>
+                  <Pic name={n} alt={alt} sizes="(min-width:1024px) 700px, 100vw" widths={[480, 800, 1200]} />
+                </figure>
+              ))}
+            </div>
+            <div class="thumbs">
+              {h.slides.map(([n, alt], k) => (
+                <button type="button" class="thumb" data-thumb={k} aria-label={`Кадр ${k + 1} з ${h.slides.length}`} aria-pressed={k === 0 ? "true" : "false"}>
+                  <Pic name={n} alt="" sizes="120px" widths={[160, 240]} />
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div class="typo-panel" role="img" aria-label="Кемптен: 134 квадратні метри, 4 кімнати, 2 санвузли">
+            <span class="typo-panel__big">134<small> м²</small></span>
+            <span class="typo-panel__cap">Фото проекту — на перегляді або за телефоном</span>
+          </div>
+        )}
+      </div>
+      <div class="panel house__facts">
+        <h3 class="house__name">{h.name}</h3>
+        <dl class="facts">
+          <div><dt>Площа</dt><dd>{h.area} м²</dd></div>
+          {h.rooms && <div><dt>Кімнат</dt><dd>{h.rooms}</dd></div>}
+          {h.baths && <div><dt>Санвузлів</dt><dd>{h.baths}</dd></div>}
+          {h.extra.map((e) => <div><dt>Додатково</dt><dd class="facts__txt">{e}</dd></div>)}
+        </dl>
+        <p class="house__price"><span>Ціна від</span> <strong>{h.price} $</strong></p>
+        <p class="house__note">Планування — на перегляді або за телефоном.</p>
+        <a class="btn btn--primary" href="tel:+380985270707" data-rec="R-002"><span>Запитати про «{h.name}»</span><Icons n="phone" /></a>
+      </div>
+    </div>
+  ))}
+</div>
